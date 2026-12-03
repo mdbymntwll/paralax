@@ -2,6 +2,10 @@
 
 A static one-page implementation of the cosmic bento-grid mockup with persistent drag-and-drop card ordering.
 
+![Paralax desktop preview with chrome lettering, a dark starfield, and six illustrated cards](preview.png)
+
+The demo uses sample destinations and business metrics. The Apple Music card links out and its player controls are decorative.
+
 ## Run locally
 
 Open `index.html` directly, or serve the folder:
