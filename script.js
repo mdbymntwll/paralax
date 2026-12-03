@@ -126,3 +126,9 @@
     document.getElementById('contour').setAttribute('d', paths.join(' '));
   });
 })();
+
+for (const trigger of document.querySelectorAll('[data-open]')) {
+  const dialog = document.getElementById('study-' + trigger.dataset.open);
+  trigger.hidden = false;
+  trigger.addEventListener('click', () => dialog.showModal());
+}
