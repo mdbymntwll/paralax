@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#02060b" />
+  <meta name="description" content="Paralax — a cosmic bento-grid hub for company, portfolio, socials, inspiration, and music." />
+  <title>Paralax — Digital Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Metal+Mania&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="space-haze" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Paralax home">
+        <img src="assets/logo.png" alt="Paralax" />
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="active" href="#top">Home</a>
+          <a href="#company">Work</a>
+          <a href="#personal">Studio</a>
+          <a href="#social">Journal</a>
+          <a href="#contact">Contact</a>
+          <span class="nav-orb" aria-hidden="true"></span>
+        </nav>
+        <div class="layout-tools" aria-label="Layout controls">
+          <button id="arrangeToggle" class="layout-button" type="button" aria-pressed="false" aria-controls="top">
+            <span class="layout-button-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="layout-button-label">Arrange</span>
+          </button>
+          <button id="resetLayout" class="layout-reset" type="button" hidden>Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="bento" aria-label="Paralax links">
+      <a id="company" data-card-id="company" class="card company-card reveal" href="https://company.example" target="_blank" rel="noreferrer" aria-label="Visit the company website">
+        <div class="card-glow" aria-hidden="true"></div>
+        <span class="drag-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="company-copy">
+          <img class="wordmark company-wordmark" src="assets/company.png" alt="Company" />
+          <p>We build brands, craft experiences, and deliver solutions that drive growth and impact. Strategy, design, and technology—aligned for results.</p>
+          <span class="inline-link">company.example <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="company-visual" aria-hidden="true">
+          <svg class="growth-line" viewBox="0 0 520 130" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lineGradient" x1="0" x2="1">
+                <stop offset="0" stop-color="#57799e" stop-opacity=".15" />
+                <stop offset=".62" stop-color="#8fc8ff" stop-opacity=".85" />
+                <stop offset="1" stop-color="#d9edff" />
+              </linearGradient>
+              <filter id="lineGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M10 112 C120 108 170 95 248 73 S390 56 506 12" fill="none" stroke="url(#lineGradient)" stroke-width="2.2" filter="url(#lineGlow)" />
+            <circle cx="506" cy="12" r="4" fill="#ecf8ff" filter="url(#lineGlow)" />
+          </svg>
+          <div class="bars" role="img" aria-label="Rising performance bars">
+            <i style="--h:24%;--d:0"></i><i style="--h:31%;--d:1"></i><i style="--h:37%;--d:2"></i><i style="--h:43%;--d:3"></i>
+            <i style="--h:49%;--d:4"></i><i style="--h:55%;--d:5"></i><i style="--h:62%;--d:6"></i><i style="--h:69%;--d:7"></i>
+            <i style="--h:75%;--d:8"></i><i style="--h:84%;--d:9"></i><i style="--h:93%;--d:10"></i><i style="--h:100%;--d:11"></i>
+          </div>
+          <div class="metrics">
+            <span><strong>12+</strong><small>Years</small></span>
+            <span><strong>250+</strong><small>Projects</small></span>
+            <span><strong>98%</strong><small>Satisfaction</small></span>
+            <span><strong>40M+</strong><small>Impact</small></span>
+          </div>
+        </div>
+      </a>
+
+      <a id="personal" data-card-id="personal" class="card personal-card reveal" href="https://personal.example" target="_blank" rel="noreferrer" aria-label="Visit the personal site">
+        <div class="card-glow" aria-hidden="true"></div>
+        <span class="drag-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <img class="wordmark personal-wordmark" src="assets/personal-site.png" alt="Personal Site" />
+        <p>Explore my portfolio, projects, and ideas. A space for experimentation, expression, and ongoing work.</p>
+        <span class="inline-link">personal.example <span aria-hidden="true">↗</span></span>
+        <div class="stellar-map" aria-hidden="true">
+          <svg viewBox="0 0 360 530" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="starGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <radialGradient id="mapFade"><stop offset="0" stop-color="#4b94d8" stop-opacity=".58"/><stop offset="1" stop-color="#4b94d8" stop-opacity="0"/></radialGradient>
+              <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#6a9dc6" opacity=".55"/></pattern>
+              <clipPath id="americas"><path d="M54 34l39 9 19 24 33 4 15 19-15 25-3 28-26 11-12 28-21 4-8 28 16 37-8 32-18-4-16-33-12-35-22-12-5-31 15-27-9-26 10-23 28-13 0-26zm110 203l24 19 11 39 25 27-5 44-18 44-9 42-26 37-17-28 5-41-16-31 10-46-12-34 18-26z"/></clipPath>
+            </defs>
+            <rect width="250" height="485" x="35" y="16" fill="url(#dots)" clip-path="url(#americas)" opacity=".9"/>
+            <g stroke="#6688a8" stroke-width="1" opacity=".55">
+              <path d="M46 102L109 148L168 99L218 184L276 151L310 230L257 286L300 362L232 414L165 373L102 438L72 339L28 294L75 235Z" fill="none"/>
+              <path d="M109 148L75 235L218 184L257 286L165 373L72 339" fill="none"/>
+            </g>
+            <g fill="#e6f5ff" filter="url(#starGlow)">
+              <circle cx="46" cy="102" r="2.8"/><circle cx="109" cy="148" r="3.4"/><circle cx="168" cy="99" r="2.4"/>
+              <circle cx="218" cy="184" r="4.5" fill="#5fb4ff"/><circle cx="276" cy="151" r="2.2"/><circle cx="310" cy="230" r="3.8"/>
+              <circle cx="257" cy="286" r="4.7" fill="#58aaff"/><circle cx="300" cy="362" r="2.4"/><circle cx="232" cy="414" r="3.4"/>
+              <circle cx="165" cy="373" r="4.4" fill="#5fb4ff"/><circle cx="102" cy="438" r="2.7"/><circle cx="72" cy="339" r="3.1"/>
+              <circle cx="28" cy="294" r="2.5"/><circle cx="75" cy="235" r="3"/>
+            </g>
+            <circle cx="257" cy="286" r="50" fill="url(#mapFade)" opacity=".5"/>
+          </svg>
+          <div class="profile-orb"><span class="person-icon"></span></div>
+        </div>
+      </a>
+
+      <a id="social" data-card-id="social" class="card social-card reveal" href="https://instagram.com/placeholder" target="_blank" rel="noreferrer" aria-label="Visit Instagram and Threads">
+        <div class="card-glow" aria-hidden="true"></div>
+        <span class="drag-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <img class="wordmark social-wordmark" src="assets/instagram-threads.png" alt="Instagram and Threads" />
+        <p>Daily updates, behind-the-scenes, and moments that don’t make it to the main feed.</p>
+        <div class="link-stack">
+          <span class="inline-link">instagram.com/placeholder <span aria-hidden="true">↗</span></span>
+          <span class="inline-link">threads.net/@placeholder <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="social-orbits" aria-hidden="true">
+          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="orbit orbit-c"></span>
+          <div class="mini-feed mini-a"><span></span><b></b></div>
+          <div class="mini-feed mini-b"><span></span><b></b></div>
+          <div class="mini-feed mini-c"><span></span><b></b></div>
+          <div class="planet"></div>
+        </div>
+      </a>
+
+      <a id="pinterest" data-card-id="pinterest" class="card pinterest-card reveal" href="https://pinterest.com/placeholder" target="_blank" rel="noreferrer" aria-label="Visit Pinterest">
+        <div class="card-glow" aria-hidden="true"></div>
+        <span class="drag-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="pinterest-copy">
+          <img class="wordmark pinterest-wordmark" src="assets/pinterest.png" alt="Pinterest" />
+          <p>A curated collection of inspiration, moodboards, and ideas that shape the work.</p>
+          <span class="inline-link">pinterest.com/placeholder <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="pin-grid" aria-hidden="true">
+          <span class="pin corridor"></span>
+          <span class="pin sculpture"></span>
+          <span class="pin mesh"></span>
+          <span class="pin doorway"></span>
+          <span class="pin terrain"></span>
+          <span class="pin beams"></span>
+          <span class="pin rings"></span>
+        </div>
+      </a>
+
+      <a id="music" data-card-id="music" class="card music-card reveal" href="https://music.apple.com/profile/placeholder" target="_blank" rel="noreferrer" aria-label="Visit Apple Music profile">
+        <div class="card-glow" aria-hidden="true"></div>
+        <span class="drag-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="music-copy">
+          <img class="wordmark music-wordmark" src="assets/apple-music.png" alt="Apple Music" />
+          <p>Playlists, sounds, and current vibes on repeat.</p>
+          <span class="inline-link">music.apple.com/profile/placeholder <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="player" aria-hidden="true">
+          <div class="album-art"><span class="eclipse"></span><span class="mountain m1"></span><span class="mountain m2"></span></div>
+          <div class="track-ui">
+            <div class="track-name"><strong>Midnight Drift</strong><span>Paralax</span></div>
+            <div class="waveform">
+              <i style="--h:16%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:38%"></i><i style="--h:84%"></i><i style="--h:58%"></i><i style="--h:93%"></i><i style="--h:45%"></i><i style="--h:72%"></i><i style="--h:28%"></i><i style="--h:66%"></i><i style="--h:40%"></i><i style="--h:82%"></i><i style="--h:48%"></i><i style="--h:62%"></i><i style="--h:32%"></i><i style="--h:52%"></i><i style="--h:21%"></i><i style="--h:40%"></i><i style="--h:16%"></i><i style="--h:29%"></i><i style="--h:12%"></i><i style="--h:22%"></i><i style="--h:8%"></i>
+            </div>
+            <div class="times"><span>1:42</span><span>3:57</span></div>
+            <div class="controls"><button aria-label="Shuffle">↝</button><button aria-label="Previous">◀</button><button class="play" aria-label="Play">▶</button><button aria-label="Next">▶</button><button aria-label="Favorite">♡</button></div>
+          </div>
+        </div>
+      </a>
+
+      <a id="contact" data-card-id="contact" class="card contact-card reveal" href="mailto:hello@example.com" aria-label="Email hello@example.com">
+        <div class="card-glow" aria-hidden="true"></div>
+        <span class="drag-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <img class="wordmark contact-wordmark" src="assets/about-contact.png" alt="About and Contact" />
+        <svg class="paper-plane" viewBox="0 0 180 92" aria-hidden="true"><path d="M7 56L166 8 104 79 81 51 7 56Z" fill="rgba(126,179,230,.08)" stroke="#8bbbec" stroke-width="2"/><path d="M81 51L166 8 92 62" fill="none" stroke="#cbe8ff" stroke-width="1.5"/><path d="M7 56C48 61 72 72 92 85" fill="none" stroke="#527ba3" stroke-dasharray="3 8"/></svg>
+        <div class="contact-copy"><p>Let’s connect or create something meaningful together.</p><span class="inline-link">hello@example.com <span aria-hidden="true">↗</span></span></div>
+        <div class="contact-icons" aria-hidden="true"><span>𝕏</span><span>in</span><span>✉</span></div>
+      </a>
+    </main>
+    <p id="layoutStatus" class="layout-status" aria-live="polite"></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
